@@ -37,14 +37,27 @@ neivacode/
 
 ---
 
-## 💻 Ejecución Local
+## 🐳 Ejecución Universal con Docker (Recomendado)
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/Sais-gallego/Neiva-code-.git
-   ```
-2. Si utilizas un servidor local como XAMPP, ubica la carpeta en `htdocs/neivacode`.
-3. Inicia Apache en XAMPP y accede desde tu navegador a:
+Para correr la plataforma y todo el ecosistema (Web + n8n + SCADA + Broker MQTT) en cualquier computador sin problemas de dependencias:
+
+```bash
+docker compose up -d
+```
+
+- **Plataforma NeivaCore:** [http://localhost:8080](http://localhost:8080)
+- **Automatización n8n:** [http://localhost:5678](http://localhost:5678)
+- **Monitoreo SCADA / Node-RED:** [http://localhost:1880](http://localhost:1880)
+
+Para ver todos los detalles sobre el stack de lenguajes (Python, FastAPI, Node.js, PostGIS) y arquitectura SCADA/IoT, consulta el documento:
+📖 [`ARQUITECTURA_TECNOLOGICA.md`](ARQUITECTURA_TECNOLOGICA.md)
+
+---
+
+## 💻 Ejecución Tradicional con XAMPP
+
+1. Ubica la carpeta en `htdocs/neivacode`.
+2. Inicia Apache en XAMPP y accede desde tu navegador a:
    ```
    http://localhost/neivacode/
    ```
@@ -54,3 +67,4 @@ neivacode/
 
 ## 🎨 Diseños e Importación en Figma
 Para consultar e importar los frames de diseño a Figma, revisa las instrucciones detalladas en [`figma_export/INSTRUCCIONES_FIGMA.md`](figma_export/INSTRUCCIONES_FIGMA.md).
+

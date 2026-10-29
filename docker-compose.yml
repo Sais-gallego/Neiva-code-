@@ -1,0 +1,81 @@
+services:
+  # -------------------------------------------------------------
+  # 1. NeivaCore Web Platform (Frontend & Dashboard C4)
+  # -------------------------------------------------------------
+  neivacore-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neivacore_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/usr/share/nginx/html:ro
+    networks:
+      - neivacore_network
+
+  # -------------------------------------------------------------
+  # 2. n8n - Orquestador y Automatización de Flujos & Alertas
+  # -------------------------------------------------------------
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: neivacore_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - GENERIC_TIMEZONE=America/Bogota
+      - TZ=America/Bogota
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=168
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - neivacore_network
+
+  # -------------------------------------------------------------
+  # 3. Eclipse Mosquitto - Broker MQTT para Sensores IoT Urbanos
+  # -------------------------------------------------------------
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: neivacore_mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883" # Puerto MQTT nativo
+      - "9001:9001" # Puerto WebSockets para dashboards web
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - neivacore_network
+
+  # -------------------------------------------------------------
+  # 4. Node-RED - SCADA / Telemetría y Monitoreo IoT en Tiempo Real
+  # -------------------------------------------------------------
+  scada-nodered:
+    image: nodered/node-red:latest
+    container_name: neivacore_scada
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=America/Bogota
+    volumes:
+      - nodered_data:/data
+    networks:
+      - neivacore_network
+
+networks:
+  neivacore_network:
+    driver: bridge
+
+volumes:
+  n8n_data:
+  mosquitto_data:
+  mosquitto_log:
+  nodered_data:
