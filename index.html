@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeivaCore | GeoSostenible - Plataforma Inteligente Urbana</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0052cc',
+              blueDark: '#003e99',
+              teal: '#00a86b',
+              emerald: '#059669',
+              dark: '#0f172a',
+              card: '#1e293b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Leaflet Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .traffic-lens {
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    }
+    @keyframes pulseAlert {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.03); }
+    }
+    .pulse-danger {
+      animation: pulseAlert 1.5s infinite;
+    }
+    .leaflet-popup-content-wrapper {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border: 1px solid #334155;
+      border-radius: 12px;
+    }
+    .leaflet-popup-tip {
+      background: #0f172a !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-blue-600 selection:text-white">
+
+  <!-- ========================================================================= -->
+  <!-- PANTALLA 1: LOGIN (RÉPLICA EXACTA DE LA IMAGEN DE REFERENCIA)             -->
+  <!-- ========================================================================= -->
+  <div id="screen-login" class="flex min-h-screen w-full items-center justify-center p-4 lg:p-8 bg-slate-900 transition-all duration-500">
+    <div class="w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl flex flex-col md:flex-row min-h-[580px]">
+      
+      <!-- COLUMNA IZQUIERDA: HERO BANNER (GeoSostenible) -->
+      <div class="relative w-full md:w-1/2 p-8 md:p-12 text-white flex flex-col justify-between overflow-hidden" 
+           style="background: linear-gradient(135deg, rgba(0, 82, 204, 0.92) 0%, rgba(0, 168, 107, 0.85) 100%), url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;">
+        
+        <!-- Header Hero -->
+        <div class="relative z-10">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white shadow-lg">
+              <i data-lucide="waves" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold tracking-tight">GeoSostenible</h2>
+              <p class="text-xs text-white/80 font-medium tracking-wide">Plataforma Inteligente Urbana · NeivaCore</p>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-xs font-semibold text-emerald-200 mb-6">
+            <span>🍃</span>
+            <span>Sostenibilidad & Monitoreo en Tiempo Real</span>
+          </div>
+
+          <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-4">
+            Transformando el territorio con inteligencia urbana.
+          </h1>
+          <p class="text-white/85 text-sm md:text-base leading-relaxed">
+            Accede a los paneles de control de infraestructura, alerta temprana de lodo del río Magdalena y gestión vial inteligente.
+          </p>
+        </div>
+
+        <!-- 3 Métricas Translúcidas al Pie (Como en la foto) -->
+        <div class="relative z-10 grid grid-cols-3 gap-3 pt-8 mt-6 border-t border-white/20">
+          <div class="bg-white/15 backdrop-blur-md p-3 rounded-xl border border-white/20 text-center">
+            <div class="text-xl font-bold text-white">99.8%</div>
+            <div class="text-[11px] text-white/80 uppercase font-medium">Disponibilidad</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md p-3 rounded-xl border border-white/20 text-center">
+            <div class="text-xl font-bold text-white">24/7</div>
+            <div class="text-[11px] text-white/80 uppercase font-medium">Alertas CAI</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md p-3 rounded-xl border border-white/20 text-center">
+            <div class="text-xl font-bold text-white">Río M.</div>
+            <div class="text-[11px] text-white/80 uppercase font-medium">Monitoreo</div>
+          </div>
+        </div>
+
+        <!-- Efecto sutil decorativo -->
+        <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      </div>
+
+      <!-- COLUMNA DERECHA: FORMULARIO DE ACCESO -->
+      <div class="w-full md:w-1/2 p-8 md:p-12 text-slate-800 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-1">Bienvenido de nuevo</h2>
+          <p class="text-sm text-slate-500 mb-6">Ingresa tus credenciales para acceder al panel de control corporativo.</p>
+
+          <form id="form-login" onsubmit="event.preventDefault(); goToDashboard();" class="space-y-4">
+            <!-- Correo o Usuario -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                Correo Electrónico o Usuario
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <input type="text" id="login-email" value="operador@neiva.gov.co" 
+                       class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all outline-none"
+                       placeholder="ejemplo@ciudad.gov.co" required />
+              </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                  Contraseña
+                </label>
+                <a href="#" onclick="alert('Demostración Hackathon: Usa cualquier contraseña para acceder al prototipo.'); return false;" class="text-xs font-semibold text-blue-600 hover:text-blue-800">
+                  ¿Olvidaste tu contraseña?
+                </a>
+              </div>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <input type="password" id="login-password" value="Neiva2026*" 
+                       class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all outline-none"
+                       placeholder="••••••••" required />
+                <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+                  <i data-lucide="eye" id="eye-icon" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Opciones y Estado Servidor -->
+            <div class="flex items-center justify-between text-xs pt-1">
+              <label class="flex items-center space-x-2 cursor-pointer text-slate-600">
+                <input type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                <span>Recordar este dispositivo</span>
+              </label>
+              <div class="flex items-center space-x-1.5 text-emerald-600 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Servidor Operativo</span>
+              </div>
+            </div>
+
+            <!-- Botón Principal Ingresar -->
+            <button type="submit" 
+                    class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center space-x-2 transition-all transform hover:-translate-y-0.5">
+              <span>Ingresar al Sistema</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </form>
+
+          <!-- Separador -->
+          <div class="relative my-5">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+            <div class="relative flex justify-center text-xs uppercase"><span class="bg-white px-2 text-slate-400 font-semibold tracking-wider">o accede con</span></div>
+          </div>
+
+          <!-- Botones SSO -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="goToDashboard()" class="py-2.5 px-3 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 transition-colors">
+              <i data-lucide="landmark" class="w-4 h-4 text-blue-600"></i>
+              <span>Acceso Gov</span>
+            </button>
+            <button type="button" onclick="goToDashboard()" class="py-2.5 px-3 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.05h3.9c2.28-2.1 3.64-5.2 3.64-9.14z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.9-3.05c-1.08.72-2.45 1.16-4.03 1.16-3.1 0-5.74-2.1-6.68-4.93H1.26v3.15C3.25 21.3 7.33 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.32 14.27c-.24-.72-.37-1.49-.37-2.27s.13-1.55.37-2.27V6.58H1.26C.46 8.17 0 9.98 0 12s.46 3.83 1.26 5.42l4.06-3.15z"/>
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.18 15.24 0 12 0 7.33 0 3.25 2.7 1.26 6.58l4.06 3.15c.94-2.83 3.58-4.96 6.68-4.96z"/>
+              </svg>
+              <span>Google SSO</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center text-xs text-slate-500">
+          ¿No tienes una cuenta asignada? 
+          <a href="#" onclick="alert('Solicitud enviada al Administrador C4 Neiva.'); return false;" class="text-blue-600 font-bold hover:underline">Solicitar Acceso</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- PANTALLA 2: DASHBOARD CENTRAL Y LOS 4 MÓDULOS DE NEIVACORE                 -->
+  <!-- ========================================================================= -->
+  <div id="screen-dashboard" class="hidden flex h-screen w-full bg-slate-950 overflow-hidden">
+    
+    <!-- SIDEBAR DE NAVEGACIÓN -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0">
+      <div>
+        <!-- Logo Sidebar -->
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+              <i data-lucide="waves" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-base tracking-wide text-white">NeivaCore</div>
+              <div class="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">Smart City Huila</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menú de Navegación -->
+        <nav class="p-3 space-y-1 text-sm font-medium">
+          <button onclick="switchTab('tab-c4')" id="btn-tab-c4" 
+                  class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold shadow-sm transition-all">
+            <div class="flex items-center space-x-3">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Centro de Mando C4</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          </button>
+
+          <button onclick="switchTab('tab-movilidad')" id="btn-tab-movilidad" 
+                  class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+            <div class="flex items-center space-x-3">
+              <i data-lucide="traffic-cone" class="w-4 h-4 text-amber-400"></i>
+              <span>1. Movilidad Adaptativa</span>
+            </div>
+            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md font-mono">IA</span>
+          </button>
+
+          <button onclick="switchTab('tab-vias')" id="btn-tab-vias" 
+                  class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+            <div class="flex items-center space-x-3">
+              <i data-lucide="scan-line" class="w-4 h-4 text-emerald-400"></i>
+              <span>2. VíasSeguras (Malla)</span>
+            </div>
+            <span class="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded-md font-mono">3 Baches</span>
+          </button>
+
+          <button onclick="switchTab('tab-cai')" id="btn-tab-cai" 
+                  class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+            <div class="flex items-center space-x-3">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
+              <span>3. Alerta CAI (Policía)</span>
+            </div>
+            <span class="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded-md font-mono">En vivo</span>
+          </button>
+
+          <button onclick="switchTab('tab-ambiental')" id="btn-tab-ambiental" 
+                  class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+            <div class="flex items-center space-x-3">
+              <i data-lucide="droplets" class="w-4 h-4 text-cyan-400"></i>
+              <span>4. Río Magdalena</span>
+            </div>
+            <span class="text-[10px] bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded-md font-mono">3.12m</span>
+          </button>
+
+          <div class="pt-3 pb-1 px-3">
+            <div class="text-[10px] uppercase font-bold tracking-wider text-slate-500">Evaluación Hackathon</div>
+          </div>
+
+          <button onclick="switchTab('tab-pitch')" id="btn-tab-pitch" 
+                  class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+            <div class="flex items-center space-x-3">
+              <i data-lucide="presentation" class="w-4 h-4 text-indigo-400"></i>
+              <span>Lean Canvas & Métricas</span>
+            </div>
+            <span class="text-[10px] bg-indigo-900/60 text-indigo-300 px-2 py-0.5 rounded-md">100 Pts</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar: Figma & Usuario -->
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <button onclick="openFigmaModal()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-purple-900/40 to-pink-900/40 border border-purple-500/30 hover:border-purple-400 text-purple-200 text-xs font-semibold flex items-center justify-center space-x-2 transition-all">
+          <i data-lucide="figma" class="w-4 h-4 text-purple-400"></i>
+          <span>Importar a Figma</span>
+        </button>
+
+        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+          <div class="flex items-center space-x-2">
+            <div class="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
+              OP
+            </div>
+            <div class="truncate max-w-[110px]">
+              <div class="font-bold text-slate-200">Operador C4</div>
+              <div class="text-[10px] text-emerald-400">En Turno</div>
+            </div>
+          </div>
+          <button onclick="goToLogin()" title="Cerrar Sesión" class="text-slate-400 hover:text-rose-400 p-1">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+    <main class="flex-1 flex flex-col min-w-0 bg-slate-950 overflow-hidden">
+      
+      <!-- TOP BAR INSTITUCIONAL -->
+      <header class="h-16 border-b border-slate-800 bg-slate-900/80 backdrop-blur-md px-6 flex items-center justify-between shrink-0">
+        <div class="flex items-center space-x-4">
+          <h1 id="topbar-title" class="text-lg font-bold text-white flex items-center space-x-2">
+            <span>Centro de Mando C4 · Municipio de Neiva</span>
+          </h1>
+          <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+            Sensores y Cámaras: 100% Operativos
+          </span>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <!-- Reloj Huila -->
+          <div class="text-right hidden sm:block">
+            <div id="live-clock" class="text-xs font-mono font-bold text-slate-200">22:50:00</div>
+            <div class="text-[10px] text-slate-400">Neiva, Huila (GMT-5)</div>
+          </div>
+
+          <!-- Botón Modo Demostración Rápida -->
+          <button onclick="triggerQuickDemo()" class="py-1.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-md shadow-blue-600/20 transition-all">
+            <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
+            <span>Simulación Demo Pitch</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VISTAS INTERACTIVAS (TABS) -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-6">
+
+        <!-- ================================================================= -->
+        <!-- TAB 0: VISTA GENERAL C4 (MAPA INTERACTIVO + KPIS)                  -->
+        <!-- ================================================================= -->
+        <div id="tab-c4" class="tab-content space-y-6">
+          <!-- 4 KPIs Superiores -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm relative overflow-hidden">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Flujo Vehicular</span>
+                <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="car" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-white">1,420 <span class="text-xs font-normal text-slate-400">veh/h</span></div>
+              <div class="text-xs text-emerald-400 font-medium mt-1 flex items-center">
+                <i data-lucide="trending-down" class="w-3.5 h-3.5 mr-1"></i> -18% Congestión (Semáforos IA)
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm relative overflow-hidden">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Malla Vial Auditada</span>
+                <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="ruler" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-white">48.5 <span class="text-xs font-normal text-slate-400">km</span></div>
+              <div class="text-xs text-amber-400 font-medium mt-1 flex items-center">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 mr-1"></i> 3 Baches críticos cubicados
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm relative overflow-hidden">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tiempo Despacho CAI</span>
+                <span class="p-2 rounded-xl bg-rose-500/10 text-rose-400"><i data-lucide="shield" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-white">2.8 <span class="text-xs font-normal text-slate-400">min</span></div>
+              <div class="text-xs text-emerald-400 font-medium mt-1 flex items-center">
+                <i data-lucide="zap" class="w-3.5 h-3.5 mr-1"></i> 65% más rápido por cuadrante
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm relative overflow-hidden">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cota Río Magdalena</span>
+                <span class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400"><i data-lucide="waves" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-white">3.12 <span class="text-xs font-normal text-slate-400">metros</span></div>
+              <div class="text-xs text-emerald-400 font-medium mt-1 flex items-center">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span> Nivel Estable (Umbral Verde)
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Mapa Central de Neiva y Panel de Alertas Recientes -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Contenedor del Mapa (2 Columnas) -->
+            <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col h-[480px]">
+              <div class="p-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i>
+                  <span class="font-bold text-sm text-white">Geovisor Neiva en Tiempo Real (OpenStreetMap / Leaflet)</span>
+                </div>
+                <div class="flex space-x-1.5 text-xs">
+                  <button onclick="filterMap('all')" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-medium">Todos</button>
+                  <button onclick="filterMap('traffic')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">Movilidad</button>
+                  <button onclick="filterMap('vias')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">Baches</button>
+                  <button onclick="filterMap('cai')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">CAIs</button>
+                  <button onclick="filterMap('rio')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">Río M.</button>
+                </div>
+              </div>
+              <div id="map-neiva" class="flex-1 w-full h-full bg-slate-950 z-0"></div>
+            </div>
+
+            <!-- Ticker de Eventos de IA en Vivo (1 Columna) -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between h-[480px]">
+              <div>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <h3 class="font-bold text-sm text-white flex items-center space-x-2">
+                    <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Feed de Analítica IA</span>
+                  </h3>
+                  <span class="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-full font-mono">En directo</span>
+                </div>
+
+                <div id="feed-events" class="space-y-3 mt-4 overflow-y-auto max-h-[350px] custom-scroll pr-1 text-xs">
+                  
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-slate-700 transition-all">
+                    <div class="flex items-center justify-between text-slate-400 text-[10px] mb-1">
+                      <span class="font-bold text-amber-400">Movilidad Adaptativa</span>
+                      <span>Hace 2 min</span>
+                    </div>
+                    <p class="text-slate-200 font-medium">Semáforo Cra 5ta con Cll 10 extendió luz verde a 48s debido a congestión de 32 vehículos.</p>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-rose-900/40 hover:border-rose-800 transition-all">
+                    <div class="flex items-center justify-between text-slate-400 text-[10px] mb-1">
+                      <span class="font-bold text-rose-400">Seguridad Ciudadana</span>
+                      <span>Hace 6 min</span>
+                    </div>
+                    <p class="text-slate-200 font-medium">Cámara 04 Parque Santander detectó anomalía. Patrulla Cuadrante 4 asignada.</p>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-slate-700 transition-all">
+                    <div class="flex items-center justify-between text-slate-400 text-[10px] mb-1">
+                      <span class="font-bold text-emerald-400">VíasSeguras</span>
+                      <span>Hace 14 min</span>
+                    </div>
+                    <p class="text-slate-200 font-medium">Bache #104 escaneado en Av. Circunvalar: 0.33m³ requeridos. Orden enviada.</p>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-slate-700 transition-all">
+                    <div class="flex items-center justify-between text-slate-400 text-[10px] mb-1">
+                      <span class="font-bold text-cyan-400">Río Magdalena</span>
+                      <span>Hace 20 min</span>
+                    </div>
+                    <p class="text-slate-200 font-medium">Estación Puente Santander: Caudal normal a 3.12m. Sin obstrucción de lodo.</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800">
+                <button onclick="switchTab('tab-pitch')" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl text-center transition-colors">
+                  Ver Sustentación y Lean Canvas →
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: MOVILIDAD ADAPTATIVA                                       -->
+        <!-- ================================================================= -->
+        <div id="tab-movilidad" class="tab-content hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-900 border border-slate-800">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+                <i data-lucide="traffic-cone" class="w-5 h-5 text-amber-400"></i>
+                <span>Módulo 1: Movilidad Adaptativa y Semaforización Inteligente</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Analítica de flujo vehicular en tiempo real (visión artificial YOLOv11) con ajuste dinámico de ciclos semafóricos y detección automática de placas (ALPR).
+              </p>
+            </div>
+            <div class="flex space-x-2">
+              <button onclick="simulateTrafficJam()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-md">
+                ⚡ Simular Alta Congestión
+              </button>
+              <button onclick="simulateRedLightViolation()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all shadow-md">
+                🚨 Simular Infracción Luz Roja
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Video Feed Simulado con Bounding Boxes IA -->
+            <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-4 flex flex-col">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3 text-xs">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                  <span class="font-bold text-slate-200">CAM-02: Carrera 5ta con Calle 10 (Centro Neiva)</span>
+                </div>
+                <span class="font-mono text-slate-400">FPS: 30 · YOLOv11 Engine Active</span>
+              </div>
+
+              <!-- Ventana de Simulación de Video con Canvas IA -->
+              <div class="relative w-full h-[360px] rounded-xl bg-slate-950 overflow-hidden flex items-center justify-center border border-slate-800">
+                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80" 
+                     alt="Tráfico Neiva" class="w-full h-full object-cover opacity-60" />
+                
+                <!-- Bounding Boxes Dinámicas Simuladas -->
+                <div class="absolute top-16 left-24 border-2 border-emerald-400 bg-emerald-500/20 px-2 py-1 rounded text-[10px] font-mono text-emerald-200 shadow-lg">
+                  Automóvil · 96.4%
+                </div>
+                <div class="absolute bottom-20 left-48 border-2 border-blue-400 bg-blue-500/20 px-2 py-1 rounded text-[10px] font-mono text-blue-200 shadow-lg">
+                  Motocicleta · 91.2%
+                </div>
+                <div class="absolute top-28 right-36 border-2 border-amber-400 bg-amber-500/20 px-2 py-1 rounded text-[10px] font-mono text-amber-200 shadow-lg">
+                  Bus Urbano · 98.1%
+                </div>
+
+                <!-- Overlay Semafórico sobre la cámara -->
+                <div class="absolute top-4 right-4 bg-slate-900/90 backdrop-blur-md border border-slate-700 p-3 rounded-2xl flex items-center space-x-4 shadow-xl">
+                  <div class="flex flex-col items-center space-y-1.5 p-2 bg-slate-950 rounded-xl border border-slate-800">
+                    <div id="light-red" class="w-4 h-4 rounded-full bg-rose-950 border border-rose-800 transition-all"></div>
+                    <div id="light-yellow" class="w-4 h-4 rounded-full bg-amber-950 border border-amber-800 transition-all"></div>
+                    <div id="light-green" class="w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_12px_#10b981] transition-all"></div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] uppercase font-bold text-slate-400">Ciclo Adaptativo</div>
+                    <div id="traffic-seconds" class="text-2xl font-mono font-extrabold text-emerald-400">35s</div>
+                    <div id="traffic-mode" class="text-[10px] text-emerald-300 font-medium">Tiempo Optimizado</div>
+                  </div>
+                </div>
+
+                <!-- Banner de Alerta de Fotomulta (Oculto inicialmente) -->
+                <div id="alert-infraction" class="hidden absolute inset-x-4 bottom-4 bg-rose-950/95 border-2 border-rose-500 p-4 rounded-xl flex items-center justify-between text-white shadow-2xl backdrop-blur-md animate-bounce">
+                  <div class="flex items-center space-x-3">
+                    <i data-lucide="camera" class="w-8 h-8 text-rose-400"></i>
+                    <div>
+                      <div class="font-extrabold text-sm">¡INFRACCIÓN DE LUZ ROJA DETECTADA!</div>
+                      <div class="text-xs text-rose-200 font-mono">Placa detectada: <strong class="text-white text-sm bg-black/40 px-2 py-0.5 rounded">NVX-482</strong> (Neiva) · Vel: 48 km/h</div>
+                    </div>
+                  </div>
+                  <button onclick="showInfractionModal()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold shadow-md">
+                    Ver Evidencia ALPR
+                  </button>
+                </div>
+              </div>
+
+              <!-- Estadísticas de Aforo Vial -->
+              <div class="grid grid-cols-3 gap-3 mt-4 text-center text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Conteo Última Hora</div>
+                  <div id="count-cars" class="text-lg font-bold text-white font-mono">842 veh</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Tiempo de Espera Medio</div>
+                  <div class="text-lg font-bold text-emerald-400 font-mono">42 seg</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Infracciones Hoy</div>
+                  <div class="text-lg font-bold text-amber-400 font-mono">4 fotomultas</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel de Control y Parámetros del Algoritmo -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-sm text-white mb-3 pb-2 border-b border-slate-800 flex items-center justify-between">
+                  <span>Regulación Dinámica del Semáforo</span>
+                  <span class="text-[10px] bg-blue-950 text-blue-300 px-2 py-0.5 rounded font-mono">Auto IA</span>
+                </h3>
+
+                <div class="space-y-4 text-xs">
+                  <div>
+                    <div class="flex justify-between text-slate-300 mb-1">
+                      <span>Nivel de Saturación del Carril</span>
+                      <span id="label-saturation" class="font-bold text-amber-400">45% (Moderada)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div id="bar-saturation" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 45%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                    <div class="font-bold text-slate-200">Lógica Adaptativa NeivaCore:</div>
+                    <ul class="text-slate-400 space-y-1 list-disc list-inside">
+                      <li>Si densidad vehicular &gt; 70%: +15s verde en vía principal.</li>
+                      <li>Si carril despejado: traspaso inmediato a luz amarilla para evitar tiempos muertos.</li>
+                      <li>Priorización automática para ambulancias y vehículos de bomberos.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-blue-950/40 border border-blue-800/40 text-blue-200">
+                    <div class="font-bold mb-1">Impacto Ambiental Urbano:</div>
+                    <p class="text-[11px] leading-relaxed">
+                      La sincronización adaptativa reduce en un <strong>22% las emisiones de CO₂</strong> por detenciones innecesarias en los corredores de la Cra 5ta y Av. 26.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-800">
+                <button onclick="resetTrafficSim()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition-colors">
+                  Restablecer Simulación
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: VÍASSEGURAS (INFRAESTRUCTURA VIAL Y CUBICACIÓN)             -->
+        <!-- ================================================================= -->
+        <div id="tab-vias" class="tab-content hidden space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+            <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+              <i data-lucide="scan-line" class="w-5 h-5 text-emerald-400"></i>
+              <span>Módulo 2: VíasSeguras · Detección y Cubicación Automatizada de Baches</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Detección por visión computacional de fallas en la calzada, cálculo exacto de profundidad, área y cubicación de insumos de cemento/asfalto para cuadrillas municipales.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Selector de Baches y Visor de Escaneo -->
+            <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-white">Escaneo de Pavimento con Detección Poligonal</span>
+                <div class="flex space-x-2">
+                  <button onclick="selectPothole(1)" id="btn-pothole-1" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white">Bache #104 (Av. Circunvalar)</button>
+                  <button onclick="selectPothole(2)" id="btn-pothole-2" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Bache #105 (Cra 7ma)</button>
+                  <button onclick="selectPothole(3)" id="btn-pothole-3" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Bache #106 (Cll 21 Sur)</button>
+                </div>
+              </div>
+
+              <!-- Ventana de Simulación de Detección de Baches -->
+              <div class="relative w-full h-[320px] rounded-xl bg-slate-950 overflow-hidden flex items-center justify-center border border-slate-800">
+                <img id="img-pothole" src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1000&q=80" 
+                     alt="Bache Detectado" class="w-full h-full object-cover" />
+                
+                <!-- Polígono y Bounding Box Sobre Bache -->
+                <div class="absolute inset-20 border-2 border-dashed border-emerald-400 bg-emerald-500/20 rounded-2xl flex items-center justify-center backdrop-blur-[1px]">
+                  <div class="bg-slate-900/90 border border-emerald-500 text-emerald-300 px-3 py-1.5 rounded-xl text-xs font-mono font-bold shadow-xl">
+                    <span id="poly-label">Polígono de Falla: 2.15 m² · Prof: 14 cm</span>
+                  </div>
+                </div>
+
+                <!-- Badge de Prioridad -->
+                <div class="absolute top-4 left-4 bg-rose-950/90 border border-rose-500 text-rose-300 px-3 py-1 rounded-full text-xs font-bold flex items-center space-x-1.5 shadow-lg">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                  <span id="pothole-priority">Prioridad Alta: Alto Riesgo Motociclistas</span>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica de Métricas Geométricas -->
+              <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Área de Superficie</div>
+                  <div id="pothole-area" class="text-xl font-extrabold text-white font-mono">2.15 m²</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Profundidad Media</div>
+                  <div id="pothole-depth" class="text-xl font-extrabold text-amber-400 font-mono">14.0 cm</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Volumen de Mezcla</div>
+                  <div id="pothole-vol" class="text-xl font-extrabold text-emerald-400 font-mono">0.301 m³</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculadora Automática de Insumos (Materiales y Costos) -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-sm text-white pb-2 border-b border-slate-800 flex items-center justify-between mb-4">
+                  <span class="flex items-center space-x-2">
+                    <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Calculadora de Insumos de Reparación</span>
+                  </span>
+                  <span class="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded font-mono">Automático</span>
+                </h3>
+
+                <div class="space-y-3 text-xs">
+                  
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                      <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 font-bold">50k</div>
+                      <div>
+                        <div class="font-bold text-slate-200">Cemento Gris Estructural</div>
+                        <div class="text-[10px] text-slate-400">Bultos de 50 kg necesarios</div>
+                      </div>
+                    </div>
+                    <div id="calc-cemento" class="text-lg font-mono font-bold text-emerald-400">5.2 bultos</div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                      <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 font-bold">m³</div>
+                      <div>
+                        <div class="font-bold text-slate-200">Agregado / Grava de Río</div>
+                        <div class="text-[10px] text-slate-400">Material pétreo base</div>
+                      </div>
+                    </div>
+                    <div id="calc-arena" class="text-lg font-mono font-bold text-white">0.38 m³</div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                      <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 font-bold">Gal</div>
+                      <div>
+                        <div class="font-bold text-slate-200">Emulsión Asfáltica Rápida</div>
+                        <div class="text-[10px] text-slate-400">Sellante de bordes</div>
+                      </div>
+                    </div>
+                    <div id="calc-asfalto" class="text-lg font-mono font-bold text-amber-400">12.5 gal</div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-800/50">
+                    <div class="flex justify-between text-slate-300 mb-1">
+                      <span>Costo Estimado Materiales:</span>
+                      <span id="calc-costo" class="font-mono font-extrabold text-emerald-300 text-sm">$320,000 COP</span>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-400">
+                      <span>Cuadrilla y Maquinaria:</span>
+                      <span id="calc-tiempo">2 operarios · 1.5 horas</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-800 space-y-2">
+                <button onclick="dispatchPotholeWorkOrder()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/30 transition-all">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Generar Orden a Secretaría de Infraestructura</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: SEGURIDAD CIUDADANA (ALERTA CAI)                           -->
+        <!-- ================================================================= -->
+        <div id="tab-cai" class="tab-content hidden space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+                <i data-lucide="shield-alert" class="w-5 h-5 text-rose-400"></i>
+                <span>Módulo 3: Seguridad Ciudadana · Alerta CAI y Despacho Táctico</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Detección por visión artificial de situaciones de riesgo y geolocalización automática hacia el CAI o cuadrante policial más cercano de Neiva.
+              </p>
+            </div>
+            <button onclick="triggerSecurityAlert()" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-rose-600/30 transition-all flex items-center space-x-2">
+              <i data-lucide="bell-ring" class="w-4 h-4"></i>
+              <span>Simular Anomalía Urbana</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Monitor de Videovigilancia Urbana Cuadrante -->
+            <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center space-x-2 text-xs">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                  <span class="font-bold text-white">Circuito Cerrado C4 Neiva · Cámara Parque Santander</span>
+                </div>
+                <span class="text-xs text-slate-400 font-mono">Coords: 2.9275° N, -75.2818° W</span>
+              </div>
+
+              <div class="relative w-full h-[340px] rounded-xl bg-slate-950 overflow-hidden flex items-center justify-center border border-slate-800">
+                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80" 
+                     alt="Parque Neiva" class="w-full h-full object-cover opacity-75" />
+                
+                <!-- Bounding Box de la Anomalía -->
+                <div id="cai-hazard-box" class="absolute top-20 right-28 border-2 border-rose-500 bg-rose-500/25 p-3 rounded-2xl text-xs text-rose-200 font-bold backdrop-blur-sm pulse-danger shadow-2xl">
+                  <div class="flex items-center space-x-1.5">
+                    <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-400"></i>
+                    <span>Anomalía Detectada (Confianza 94.2%)</span>
+                  </div>
+                  <div class="text-[10px] text-white font-normal mt-0.5">Patrón: Aglomeración agresiva / forcejeo</div>
+                </div>
+
+                <!-- Overlay de Despacho en Curso -->
+                <div id="cai-dispatch-overlay" class="hidden absolute inset-x-6 bottom-6 bg-slate-900/95 border border-emerald-500 p-4 rounded-xl flex items-center justify-between text-white shadow-2xl">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                      <i data-lucide="navigation" class="w-6 h-6 animate-spin"></i>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Patrulla Despachada en Ruta</div>
+                      <div class="text-sm font-extrabold">Cuadrante 4-1 (CAI Centro) arribando en: <span id="timer-cai" class="font-mono text-emerald-300">01:45</span> min</div>
+                    </div>
+                  </div>
+                  <button onclick="cancelDispatch()" class="text-xs text-slate-400 hover:text-white underline">Cancelar</button>
+                </div>
+              </div>
+
+              <!-- Cámaras Secundarias en Miniatura -->
+              <div class="grid grid-cols-3 gap-3 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-slate-200">CÁM-08: Malecón Río</div>
+                    <div class="text-[10px] text-emerald-400">Sin incidentes</div>
+                  </div>
+                  <i data-lucide="video" class="w-4 h-4 text-slate-500"></i>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-slate-200">CÁM-12: CAI Cándido</div>
+                    <div class="text-[10px] text-emerald-400">Patrullaje activo</div>
+                  </div>
+                  <i data-lucide="video" class="w-4 h-4 text-slate-500"></i>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-slate-200">CÁM-19: Terminal Neiva</div>
+                    <div class="text-[10px] text-emerald-400">Flujo normal</div>
+                  </div>
+                  <i data-lucide="video" class="w-4 h-4 text-slate-500"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ficha Táctica de Geolocalización y Cuadrante Policial -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-sm text-white pb-2 border-b border-slate-800 flex items-center justify-between mb-4">
+                  <span>Matriz de Proximidad CAI Neiva</span>
+                  <span class="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded font-mono">Prioridad 1</span>
+                </h3>
+
+                <div class="space-y-3 text-xs">
+                  
+                  <!-- CAI Más Cercano Seleccionado -->
+                  <div class="p-3.5 rounded-xl bg-rose-950/40 border border-rose-800/60">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">CAI Recomendado (Más Cercano)</span>
+                      <span class="text-xs font-mono font-bold text-rose-300">220 m</span>
+                    </div>
+                    <div class="text-base font-extrabold text-white">CAI Centro / Estación 1</div>
+                    <div class="text-xs text-slate-300 mt-1">Patrulla M-404 disponible (2 efectivos)</div>
+                    <div class="text-[11px] text-emerald-400 font-semibold mt-1">Tiempo Estimado de Llegada: 2 min 10 seg</div>
+                  </div>
+
+                  <!-- Otros CAIs de Reserva -->
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div class="flex justify-between font-bold text-slate-300">
+                      <span>CAI Ipanema</span>
+                      <span class="font-mono text-slate-400">1.8 km (5.5 min)</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500">Cuadrante 12 · 1 patrulla disponible</div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div class="flex justify-between font-bold text-slate-300">
+                      <span>CAI Cándido Leguízamo</span>
+                      <span class="font-mono text-slate-400">2.6 km (8.0 min)</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500">Cuadrante 03 · En patrullaje</div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div class="flex justify-between font-bold text-slate-300">
+                      <span>CAI Timanco (Sur)</span>
+                      <span class="font-mono text-slate-400">3.4 km (10.2 min)</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500">Cuadrante 08 · Alerta preventiva</div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-800 space-y-2">
+                <button onclick="dispatchPoliceSquad()" id="btn-dispatch-cai" class="w-full py-3 px-4 bg-rose-600 hover:bg-rose-500 text-white font-extrabold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-rose-600/30 transition-all">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                  <span>DESPACHAR PATRULLA INMEDIATA</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: GESTIÓN DE RIESGO AMBIENTAL (RÍO MAGDALENA)                -->
+        <!-- ================================================================= -->
+        <div id="tab-ambiental" class="tab-content hidden space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+                <i data-lucide="waves" class="w-5 h-5 text-cyan-400"></i>
+                <span>Módulo 4: Gestión de Riesgo Ambiental · Monitoreo Hidrológico del Río Magdalena</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Monitoreo preventivo del nivel del río, estimación de turbidez y detección por visión artificial de acumulación crítica de lodo y palizadas.
+              </p>
+            </div>
+            <div class="flex space-x-2">
+              <button onclick="simulateRiverSurge()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl shadow-md transition-all">
+                🌊 Simular Creciente Súbita
+              </button>
+              <button onclick="simulateMudDebris()" class="px-3.5 py-2 bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold rounded-xl shadow-md transition-all">
+                🪵 Simular Palizada / Lodo
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Visor de la Estación Hidrométrica Malecón de Neiva -->
+            <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800 text-xs">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span class="font-bold text-white">Estación 01: Malecón del Río Magdalena (Neiva)</span>
+                </div>
+                <span class="text-slate-400 font-mono">Conexión Telemetría LoRaWAN & Cámaras IA</span>
+              </div>
+
+              <!-- Escena de Monitoreo Visual del Río -->
+              <div class="relative w-full h-[320px] rounded-xl bg-slate-950 overflow-hidden flex items-center justify-center border border-slate-800">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" 
+                     alt="Río Magdalena" class="w-full h-full object-cover opacity-80" />
+                
+                <!-- Regla de Medición en Pantalla -->
+                <div class="absolute left-6 inset-y-6 w-12 bg-slate-900/90 border border-cyan-500/40 rounded-xl flex flex-col justify-between items-center py-3 text-[10px] font-mono text-cyan-300 backdrop-blur-md shadow-2xl">
+                  <span class="text-rose-400 font-bold">8.0m</span>
+                  <span class="text-amber-400">6.0m</span>
+                  <span class="text-yellow-400">4.5m</span>
+                  <span class="text-emerald-400 font-bold">2.0m</span>
+                  <span class="text-slate-400">0.0m</span>
+                </div>
+
+                <!-- Detección de Palizada / Lodo (Simulada) -->
+                <div id="river-debris-box" class="hidden absolute top-28 right-24 border-2 border-amber-500 bg-amber-950/70 p-3 rounded-xl text-xs text-amber-200 font-bold backdrop-blur-md shadow-xl">
+                  <div class="flex items-center space-x-1.5">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+                    <span>Acumulación Crítica de Lodo / Troncos</span>
+                  </div>
+                  <div class="text-[10px] text-amber-300 font-normal mt-0.5">Área de Obstrucción: 18.5 m² (Cerca al Pilar 3)</div>
+                </div>
+
+                <!-- Badge Estado Nivel -->
+                <div class="absolute top-4 right-4 bg-slate-900/95 border border-slate-700 p-3 rounded-2xl flex items-center space-x-3 shadow-xl backdrop-blur-md">
+                  <div id="river-level-pill" class="w-3 h-10 rounded-full bg-emerald-500 transition-all"></div>
+                  <div>
+                    <div class="text-[10px] uppercase font-bold text-slate-400">Nivel Hidrométrico</div>
+                    <div id="river-level-val" class="text-2xl font-mono font-extrabold text-white">3.12 m</div>
+                    <div id="river-status-label" class="text-[10px] text-emerald-400 font-semibold">Semáforo: VERDE (Normal)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Histórico Reciente de Variación -->
+              <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Velocidad del Caudal</div>
+                  <div id="river-speed" class="text-lg font-bold text-white font-mono">1.8 m/s</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Turbidez Estimada (NTU)</div>
+                  <div id="river-turbidity" class="text-lg font-bold text-cyan-400 font-mono">45 NTU (Baja)</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Tiempo de Anticipación</div>
+                  <div class="text-lg font-bold text-emerald-400 font-mono">3.5 Horas</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel de Alerta Temprana OAGRD / Defensa Civil -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-sm text-white pb-2 border-b border-slate-800 flex items-center justify-between mb-4">
+                  <span>Protocolo de Prevención de Desastres</span>
+                  <span class="text-[10px] bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded font-mono">OAGRD Neiva</span>
+                </h3>
+
+                <div class="space-y-3 text-xs">
+                  
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+                    <div class="font-bold text-slate-200">Umbrales de Cota del Río Magdalena:</div>
+                    <div class="flex justify-between items-center text-emerald-400 font-medium">
+                      <span>0.0m - 3.5m:</span> <span class="font-bold">Verde (Caudal Normal)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-amber-400 font-medium">
+                      <span>3.5m - 5.0m:</span> <span class="font-bold">Amarillo (Prevención)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-orange-400 font-medium">
+                      <span>5.0m - 6.5m:</span> <span class="font-bold">Naranja (Alerta Naranja)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-rose-500 font-medium">
+                      <span>&gt; 6.5m:</span> <span class="font-bold">Rojo (Creciente Crítica)</span>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-800/50 text-cyan-200">
+                    <div class="font-bold mb-1">Beneficio Clave para la Comunidad:</div>
+                    <p class="text-[11px] leading-relaxed">
+                      La analítica de visión y los sensores de cota permiten alertar a las familias ribereñas del sector de La Toma y Las Ceibas con <strong>hasta 3 horas de anticipación</strong> antes de una inundación súbita.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-800 space-y-2">
+                <button onclick="dispatchEarlyDisasterWarning()" class="w-full py-2.5 px-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-cyan-600/30 transition-all">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                  <span>Emitir Alerta Temprana a Gestión del Riesgo</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ================================================================= -->
+        <!-- TAB 5: LEAN CANVAS & MÉTRICAS (RÚBRICA DE 100 PUNTOS HACKATHON)   -->
+        <!-- ================================================================= -->
+        <div id="tab-pitch" class="tab-content hidden space-y-6">
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-900/60 to-indigo-900/60 border border-indigo-500/30">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-xl font-extrabold text-white flex items-center space-x-2">
+                  <i data-lucide="award" class="w-6 h-6 text-amber-400"></i>
+                  <span>Matriz de Sustentación Hackathon SENA 2026 (100 Puntos)</span>
+                </h2>
+                <p class="text-xs text-indigo-200 mt-1">
+                  Modelo Lean Canvas completo, impacto medible para el municipio de Neiva y alineación exacta a los 6 criterios de la rúbrica oficial.
+                </p>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-center">
+                <div class="text-xs uppercase font-semibold text-amber-300">Calificación Meta</div>
+                <div class="text-2xl font-black text-white">100 / 100 Pts</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Métricas de Impacto Cuantificables para Neiva -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+              <div class="text-3xl font-extrabold text-blue-400 font-mono">-28%</div>
+              <div class="text-xs font-bold text-slate-200 mt-1">Tiempos de Espera Vehicular</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Optimización de ciclos semafóricos</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+              <div class="text-3xl font-extrabold text-emerald-400 font-mono">42%</div>
+              <div class="text-xs font-bold text-slate-200 mt-1">Ahorro en Bacheo Municipal</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Cubicación exacta de cemento/asfalto</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+              <div class="text-3xl font-extrabold text-rose-400 font-mono">-65%</div>
+              <div class="text-xs font-bold text-slate-200 mt-1">Tiempo de Respuesta Policial</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">De 11 min a 3.8 min por cuadrante</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+              <div class="text-3xl font-extrabold text-cyan-400 font-mono">3.5 h</div>
+              <div class="text-xs font-bold text-slate-200 mt-1">Alerta Temprana Hidrológica</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Anticipación ante crecientes del río</div>
+            </div>
+          </div>
+
+          <!-- Lienzo Lean Canvas (9 Bloques Oficiales) -->
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <h3 class="font-extrabold text-base text-white flex items-center space-x-2">
+                <i data-lucide="grid" class="w-5 h-5 text-indigo-400"></i>
+                <span>Modelo Lean Canvas Institucional · NeivaCore</span>
+              </h3>
+              <span class="text-xs text-indigo-300 font-mono bg-indigo-950 px-2.5 py-1 rounded-lg">Criterio 15 Pts</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+              
+              <!-- 1. Problema -->
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="font-extrabold text-rose-400 text-sm">1. Problema</div>
+                  <ul class="text-slate-300 space-y-1 mt-2 list-disc list-inside text-[11px]">
+                    <li>Congestión vial y semáforos fijos ineficientes.</li>
+                    <li>Deterioro vial y sobrecostos por mal cálculo en bacheo.</li>
+                    <li>Demora en respuesta policial a cuadrantes.</li>
+                    <li>Riesgo constante de crecientes del Río Magdalena.</li>
+                  </ul>
+                </div>
+                <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500">
+                  Alternativas: Métodos manuales, quejas ciudadanas tardías.
+                </div>
+              </div>
+
+              <!-- 2. Solución -->
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="font-extrabold text-blue-400 text-sm">2. Solución</div>
+                  <ul class="text-slate-300 space-y-1 mt-2 list-disc list-inside text-[11px]">
+                    <li>Regulación semafórica adaptativa por IA.</li>
+                    <li>Cubicador automatizado de baches e insumos.</li>
+                    <li>Despacho por proximidad al CAI más cercano.</li>
+                    <li>Alerta hidrométrica anticipada con visión perimetral.</li>
+                  </ul>
+                </div>
+                <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500">
+                  C4 Unificado en tiempo real.
+                </div>
+              </div>
+
+              <!-- 3. Propuesta de Valor Única -->
+              <div class="p-3.5 rounded-xl bg-indigo-950/40 border border-indigo-700/60 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="font-extrabold text-indigo-300 text-sm">3. Propuesta de Valor</div>
+                  <p class="text-slate-200 mt-2 text-[11px] leading-relaxed">
+                    <strong>"Una sola plataforma integral de IA urbana que salva vidas, optimiza el presupuesto de infraestructura vial y acelera la movilidad en Neiva."</strong>
+                  </p>
+                </div>
+                <div class="pt-2 border-t border-indigo-800 text-[10px] text-indigo-300">
+                  Concepto de alto nivel: Cerebro C4 Inteligente para Neiva.
+                </div>
+              </div>
+
+              <!-- 4. Ventaja Injusta -->
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="font-extrabold text-amber-400 text-sm">4. Ventaja Competitiva</div>
+                  <ul class="text-slate-300 space-y-1 mt-2 list-disc list-inside text-[11px]">
+                    <li>Interconexión de 4 módulos en un solo dashboard C4.</li>
+                    <li>Algoritmo propio de cubicación de bacheo ($m^3$).</li>
+                    <li>Alineación directa con la infraestructura de Neiva (CAIs y Río).</li>
+                  </ul>
+                </div>
+                <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500">
+                  Dificultad de copia: integración total.
+                </div>
+              </div>
+
+              <!-- 5. Segmentos de Clientes -->
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="font-extrabold text-emerald-400 text-sm">5. Clientes</div>
+                  <ul class="text-slate-300 space-y-1 mt-2 list-disc list-inside text-[11px]">
+                    <li>Alcaldía de Neiva.</li>
+                    <li>Secretaría de Movilidad.</li>
+                    <li>Secretaría de Infraestructura.</li>
+                    <li>Policía Metropolitana (CAIs).</li>
+                    <li>OAGRD (Gestión de Riesgo).</li>
+                  </ul>
+                </div>
+                <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500">
+                  Beneficiarios: 370,000 neivanos.
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Fila Inferior Lean Canvas: Costos e Ingresos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="font-extrabold text-rose-400 mb-1">Estructura de Costos</div>
+                <p class="text-slate-300 text-[11px]">
+                  Servidores perimetrales GPU para inferencia YOLOv11 en cámaras existentes, licencias de telecomunicaciones LoRaWAN para el río, mantenimiento de sensores y soporte técnico continuo.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="font-extrabold text-emerald-400 mb-1">Flujo de Ingresos & Sostenibilidad</div>
+                <p class="text-slate-300 text-[11px]">
+                  Contrato de suscripción de software institucional (SaaS B2G), ahorro de hasta 42% en demandas y sobrecostos por baches, y recaudos por fotomultas de luz roja canalizados a seguridad vial.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: DETALLE DE FOTOMULTA (ALPR)                                        -->
+  <!-- ========================================================================= -->
+  <div id="modal-infraction" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="p-4 bg-rose-950 border-b border-rose-800 flex items-center justify-between text-white">
+        <div class="flex items-center space-x-2 font-bold text-sm">
+          <i data-lucide="camera" class="w-5 h-5 text-rose-400"></i>
+          <span>Evidencia Fotomulta ALPR · Luz Roja</span>
+        </div>
+        <button onclick="closeInfractionModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div class="relative rounded-xl overflow-hidden border border-slate-700 h-48 bg-slate-950 flex items-center justify-center">
+          <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80" 
+               alt="Vehículo Infractor" class="w-full h-full object-cover" />
+          <div class="absolute bottom-2 left-2 bg-black/80 px-2.5 py-1 rounded text-white font-mono text-[11px]">
+            CAM-02 · Cra 5ta Cll 10 · 28/10/2026 22:52:14
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-slate-400">Placa Reconocida</div>
+            <div class="text-xl font-mono font-extrabold text-white">NVX-482</div>
+            <div class="text-[10px] text-slate-500">Matrícula: Neiva (Huila)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-slate-400">Velocidad de Cruce</div>
+            <div class="text-xl font-mono font-extrabold text-rose-400">48 km/h</div>
+            <div class="text-[10px] text-slate-500">Límite urbano: 30 km/h</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+          <div class="flex justify-between text-slate-300">
+            <span>Tipo de Infracción:</span>
+            <span class="font-bold text-white">D04 (No detenerse ante luz roja)</span>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span>Sanción Estimada (SMLDV):</span>
+            <span class="font-bold text-amber-400">30 SMLDV ($1,430,000 COP)</span>
+          </div>
+        </div>
+
+        <div class="flex space-x-2 pt-2">
+          <button onclick="alert('Comparendo electrónico generado y notificado al RUNT con éxito.'); closeInfractionModal();" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-center">
+            Validar y Radicar Comparendo
+          </button>
+          <button onclick="closeInfractionModal()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: GUÍA E IMPORTACIÓN A FIGMA                                         -->
+  <!-- ========================================================================= -->
+  <div id="modal-figma" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-xl bg-slate-900 border border-purple-500/40 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="p-4 bg-gradient-to-r from-purple-900 to-indigo-900 border-b border-purple-700 flex items-center justify-between text-white">
+        <div class="flex items-center space-x-2 font-bold text-sm">
+          <i data-lucide="figma" class="w-5 h-5 text-purple-300"></i>
+          <span>Importar Mockup de NeivaCore a Figma en 1 Clic</span>
+        </div>
+        <button onclick="closeFigmaModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs text-slate-300">
+        <p class="leading-relaxed">
+          Este mockup está estructurado con código HTML5 semántico y Tailwind CSS de alta fidelidad, listo para convertirse en <strong>frames y vectores editables dentro de Figma</strong> usando el plugin oficial más popular:
+        </p>
+
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+          <div class="font-bold text-purple-300 text-sm">Pasos para importarlo a tu lienzo de Figma:</div>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+            <li>Abre <strong>Figma</strong> y crea un nuevo archivo de diseño.</li>
+            <li>Ve al menú de Plugins y busca: <strong class="text-white">html.to.design</strong> (o "HTML to Figma").</li>
+            <li>En el plugin, pega la URL: <code class="bg-purple-950/80 px-2 py-0.5 rounded text-purple-200 font-mono">http://localhost/neivacode/</code> (o selecciona el archivo <code class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200">index.html</code>).</li>
+            <li>Presiona <strong>"Import"</strong> y Figma generará todas las pantallas, componentes, colores, fuentes y botones como capas vectoriales 100% editables.</li>
+          </ol>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-purple-950/30 border border-purple-800/40 text-purple-200 flex items-start space-x-2.5">
+          <i data-lucide="folder-check" class="w-5 h-5 text-purple-400 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-bold">Archivos individuales listos en tu carpeta:</div>
+            <p class="text-[11px] text-purple-300/80 mt-0.5">
+              Hemos preparado también la subcarpeta <code class="text-white">figma_export/</code> con las pantallas desglosadas (Login, C4, Movilidad, Vías, CAI, Río y Lean Canvas) para importar pantalla por pantalla según lo necesites.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="closeFigmaModal()" class="py-2 px-5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl shadow-md transition-all">
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- SCRIPTS Y LÓGICA DE INTERACCIÓN                                           -->
+  <!-- ========================================================================= -->
+  <script>
+    // Inicializar Iconos Lucide
+    lucide.createIcons();
+
+    // Reloj en vivo (Zona Horaria Huila)
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) clockEl.textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Alternar visibilidad de contraseña en Login
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById('login-password');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+      } else {
+        passInput.type = 'password';
+      }
+    }
+
+    // Transición Login <-> Dashboard
+    function goToDashboard() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-dashboard').classList.remove('hidden');
+      setTimeout(initMap, 200); // Cargar mapa una vez el contenedor sea visible
+    }
+
+    function goToLogin() {
+      document.getElementById('screen-dashboard').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    // Alternar pestañas del Dashboard
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.classList.remove('bg-blue-600', 'text-white');
+        el.classList.add('text-slate-300');
+      });
+
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      const btn = document.getElementById('btn-' + tabId);
+      if (btn) {
+        btn.classList.add('bg-blue-600', 'text-white');
+        btn.classList.remove('text-slate-300');
+      }
+
+      // Títulos dinámicos de Header
+      const titles = {
+        'tab-c4': 'Centro de Mando C4 · Municipio de Neiva',
+        'tab-movilidad': 'Módulo 1: Movilidad Adaptativa · Semáforos Inteligentes & ALPR',
+        'tab-vias': 'Módulo 2: VíasSeguras · Cubicación Automatizada de Pavimento',
+        'tab-cai': 'Módulo 3: Seguridad Ciudadana · Alerta CAI & Despacho Inmediato',
+        'tab-ambiental': 'Módulo 4: Gestión del Riesgo · Río Magdalena & Detección de Palizadas',
+        'tab-pitch': 'Evaluación Hackathon SENA 2026 · Lean Canvas & Impacto Neiva'
+      };
+      document.getElementById('topbar-title').innerHTML = `<span>${titles[tabId] || 'NeivaCore'}</span>`;
+      lucide.createIcons();
+    }
+
+    // MAPA INTERACTIVO DE NEIVA (Leaflet)
+    let mapInstance = null;
+    let mapMarkers = [];
+
+    function initMap() {
+      if (mapInstance) {
+        mapInstance.invalidateSize();
+        return;
+      }
+
+      // Coordenadas de Neiva (Huila)
+      const neivaLat = 2.9273;
+      const neivaLng = -75.2819;
+
+      mapInstance = L.map('map-neiva').setView([neivaLat, neivaLng], 14);
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        maxZoom: 19
+      }).addTo(mapInstance);
+
+      // Datos de Puntos Reales de Neiva
+      const points = [
+        { lat: 2.9285, lng: -75.2835, type: 'traffic', title: 'Semáforo Cra 5ta Cll 10', desc: 'Flujo vehicular fluido · 35s ciclo verde adaptativo' },
+        { lat: 2.9340, lng: -75.2890, type: 'traffic', title: 'Intersección Av. 26', desc: 'Aforo en tiempo real: 42 veh/min' },
+        { lat: 2.9240, lng: -75.2915, type: 'vias', title: 'Bache #104 (Av. Circunvalar)', desc: 'Prioridad ALTA · 0.33 m³ cemento requerido' },
+        { lat: 2.9295, lng: -75.2805, type: 'vias', title: 'Bache #105 (Cra 7ma)', desc: 'Prioridad Media · 0.18 m³ mezcla' },
+        { lat: 2.9275, lng: -75.2818, type: 'cai', title: 'CAI Centro / Parque Santander', desc: 'Cuadrante 4 · 2 patrullas activas' },
+        { lat: 2.9420, lng: -75.2950, type: 'cai', title: 'CAI Cándido Leguízamo', desc: 'Cuadrante 03 · En patrullaje' },
+        { lat: 2.9150, lng: -75.2750, type: 'cai', title: 'CAI Ipanema', desc: 'Cuadrante 12 · Respuesta estimada: 5 min' },
+        { lat: 2.9260, lng: -75.2980, type: 'rio', title: 'Estación Hidrométrica Malecón Río Magdalena', desc: 'Cota actual: 3.12m · Caudal Seguro (Verde)' },
+        { lat: 2.9400, lng: -75.3050, type: 'rio', title: 'Estación Puente Santander (Río Magdalena)', desc: 'Sensor de palizadas: Libre de obstrucciones' },
+      ];
+
+      const icons = {
+        traffic: '🚦',
+        vias: '⚠️',
+        cai: '🛡️',
+        rio: '🌊'
+      };
+
+      points.forEach(pt => {
+        const customIcon = L.divIcon({
+          className: 'custom-map-pin',
+          html: `<div style="background:#0f172a; border:2px solid #3b82f6; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-size:16px; box-shadow:0 4px 10px rgba(0,0,0,0.5);">${icons[pt.type]}</div>`,
+          iconSize: [32, 32],
+          iconAnchor: [16, 16]
+        });
+
+        const m = L.marker([pt.lat, pt.lng], { icon: customIcon }).addTo(mapInstance);
+        m.bindPopup(`<strong>${pt.title}</strong><br><span style="font-size:11px; color:#cbd5e1;">${pt.desc}</span>`);
+        m.pointType = pt.type;
+        mapMarkers.push(m);
+      });
+    }
+
+    function filterMap(type) {
+      mapMarkers.forEach(m => {
+        if (type === 'all' || m.pointType === type) {
+          mapInstance.addLayer(m);
+        } else {
+          mapInstance.removeLayer(m);
+        }
+      });
+    }
+
+    // ==========================================
+    // SIMULACIONES MÓDULO 1: MOVILIDAD
+    // ==========================================
+    let trafficSec = 35;
+    let trafficInterval = null;
+
+    function startTrafficTimer() {
+      if (trafficInterval) clearInterval(trafficInterval);
+      trafficInterval = setInterval(() => {
+        trafficSec--;
+        if (trafficSec <= 0) trafficSec = 45;
+        const el = document.getElementById('traffic-seconds');
+        if (el) el.textContent = trafficSec + 's';
+      }, 1000);
+    }
+    startTrafficTimer();
+
+    function simulateTrafficJam() {
+      trafficSec = 55;
+      document.getElementById('traffic-seconds').textContent = '55s';
+      document.getElementById('traffic-mode').textContent = 'Alta Densidad (+20s Verde)';
+      document.getElementById('label-saturation').textContent = '82% (Crítica)';
+      document.getElementById('label-saturation').className = 'font-bold text-rose-400';
+      document.getElementById('bar-saturation').style.width = '82%';
+      document.getElementById('bar-saturation').className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
+      alert('Simulación IA: Se detectó congestión de 48 vehículos. El algoritmo extendió la luz verde de 35s a 55s automáticamente para evacuar la Cra 5ta.');
+    }
+
+    function simulateRedLightViolation() {
+      document.getElementById('alert-infraction').classList.remove('hidden');
+    }
+
+    function resetTrafficSim() {
+      trafficSec = 35;
+      document.getElementById('traffic-seconds').textContent = '35s';
+      document.getElementById('traffic-mode').textContent = 'Tiempo Optimizado';
+      document.getElementById('label-saturation').textContent = '45% (Moderada)';
+      document.getElementById('label-saturation').className = 'font-bold text-amber-400';
+      document.getElementById('bar-saturation').style.width = '45%';
+      document.getElementById('bar-saturation').className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
+      document.getElementById('alert-infraction').classList.add('hidden');
+    }
+
+    function showInfractionModal() {
+      document.getElementById('modal-infraction').classList.remove('hidden');
+    }
+
+    function closeInfractionModal() {
+      document.getElementById('modal-infraction').classList.add('hidden');
+    }
+
+    // ==========================================
+    // SIMULACIONES MÓDULO 2: VÍASSEGURAS
+    // ==========================================
+    const potholesData = {
+      1: { area: '2.15 m²', depth: '14.0 cm', vol: '0.301 m³', cemento: '5.2 bultos', arena: '0.38 m³', asfalto: '12.5 gal', costo: '$320,000 COP', tiempo: '2 operarios · 1.5 horas', prio: 'Prioridad Alta: Alto Riesgo Motociclistas' },
+      2: { area: '1.20 m²', depth: '9.5 cm', vol: '0.114 m³', cemento: '2.0 bultos', arena: '0.15 m³', asfalto: '5.0 gal', costo: '$145,000 COP', tiempo: '2 operarios · 45 min', prio: 'Prioridad Media: Desgaste de calzada' },
+      3: { area: '3.40 m²', depth: '18.0 cm', vol: '0.612 m³', cemento: '10.5 bultos', arena: '0.78 m³', asfalto: '24.0 gal', costo: '$680,000 COP', tiempo: '3 operarios · 3.0 horas', prio: 'Prioridad Urgente: Vía Hackathon Cll 21 Sur' }
+    };
+
+    function selectPothole(id) {
+      [1, 2, 3].forEach(i => {
+        const btn = document.getElementById('btn-pothole-' + i);
+        if (i === id) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white';
+        }
+      });
+
+      const p = potholesData[id];
+      document.getElementById('pothole-area').textContent = p.area;
+      document.getElementById('pothole-depth').textContent = p.depth;
+      document.getElementById('pothole-vol').textContent = p.vol;
+      document.getElementById('poly-label').textContent = `Polígono de Falla: ${p.area} · Prof: ${p.depth}`;
+      document.getElementById('pothole-priority').textContent = p.prio;
+
+      document.getElementById('calc-cemento').textContent = p.cemento;
+      document.getElementById('calc-arena').textContent = p.arena;
+      document.getElementById('calc-asfalto').textContent = p.asfalto;
+      document.getElementById('calc-costo').textContent = p.costo;
+      document.getElementById('calc-tiempo').textContent = p.tiempo;
+    }
+
+    function dispatchPotholeWorkOrder() {
+      alert('¡Orden de Reparación Radicada!\nSe ha generado la ficha técnica con cálculo volumétrico y se ha notificado a la Secretaría de Infraestructura de Neiva para programar la cuadrilla.');
+    }
+
+    // ==========================================
+    // SIMULACIONES MÓDULO 3: ALERTA CAI
+    // ==========================================
+    function triggerSecurityAlert() {
+      document.getElementById('cai-hazard-box').classList.remove('hidden');
+      alert('¡ALERTA VISIÓN C4!\nCámara 07 (Parque Santander) detectó aglomeración hostil con 94.2% de confianza. CAI Centro pre-asignado por cercanía (220m).');
+    }
+
+    let dispatchTimer = null;
+    function dispatchPoliceSquad() {
+      document.getElementById('cai-dispatch-overlay').classList.remove('hidden');
+      let secondsLeft = 105; // 1m 45s
+      if (dispatchTimer) clearInterval(dispatchTimer);
+      dispatchTimer = setInterval(() => {
+        secondsLeft--;
+        const m = Math.floor(secondsLeft / 60);
+        const s = secondsLeft % 60;
+        document.getElementById('timer-cai').textContent = `0${m}:${s < 10 ? '0' : ''}${s}`;
+        if (secondsLeft <= 0) {
+          clearInterval(dispatchTimer);
+          alert('¡Patrulla Cuadrante 4 arribó al lugar del incidente!');
+        }
+      }, 1000);
+      alert('Despacho Táctico Confirmado: Notificación digital enviada a la radio patrulla del CAI Centro con ruta GPS optimizada.');
+    }
+
+    function cancelDispatch() {
+      if (dispatchTimer) clearInterval(dispatchTimer);
+      document.getElementById('cai-dispatch-overlay').classList.add('hidden');
+    }
+
+    // ==========================================
+    // SIMULACIONES MÓDULO 4: RÍO MAGDALENA
+    // ==========================================
+    function simulateRiverSurge() {
+      document.getElementById('river-level-val').textContent = '5.85 m';
+      document.getElementById('river-status-label').textContent = 'Semáforo: NARANJA (Alerta Creciente)';
+      document.getElementById('river-status-label').className = 'text-[10px] text-orange-400 font-bold';
+      document.getElementById('river-level-pill').className = 'w-3 h-10 rounded-full bg-orange-500 shadow-[0_0_15px_#f97316]';
+      document.getElementById('river-speed').textContent = '3.4 m/s';
+      document.getElementById('river-turbidity').textContent = '280 NTU (Alta)';
+      alert('¡ALERTA HIDROLÓGICA!\nEl nivel del Río Magdalena subió a 5.85 metros. Se recomienda emitir alerta temprana preventiva a las comunidades de la ribera.');
+    }
+
+    function simulateMudDebris() {
+      document.getElementById('river-debris-box').classList.remove('hidden');
+      alert('¡VISIÓN COMPUTACIONAL AMBIENTAL!\nSe detectó palizada y sedimento de lodo de 18.5 m² cerca a los pilares del Puente Santander. Riesgo de represamiento reportado a OAGRD.');
+    }
+
+    function dispatchEarlyDisasterWarning() {
+      alert('¡Alerta Temprana Emitida!\nMensaje de difusión institucional enviado a Defensa Civil, Bomberos de Neiva y Oficina de Gestión del Riesgo (OAGRD).');
+    }
+
+    // ==========================================
+    // MODAL FIGMA
+    // ==========================================
+    function openFigmaModal() {
+      document.getElementById('modal-figma').classList.remove('hidden');
+    }
+
+    function closeFigmaModal() {
+      document.getElementById('modal-figma').classList.add('hidden');
+    }
+
+    // ==========================================
+    // MODO PITCH DEMO RÁPIDA (Recorrido Guiado)
+    // ==========================================
+    function triggerQuickDemo() {
+      alert('Iniciando Demostración para el Pitch (7 Minutos):\n1. Movilidad: Mostraremos ajuste semafórico.\n2. VíasSeguras: Cubicación en tiempo real.\n3. CAI: Despacho táctico geolocalizado.\n4. Río Magdalena: Alerta temprana hidroclimática.');
+      switchTab('tab-movilidad');
+      setTimeout(simulateTrafficJam, 800);
+    }
+  </script>
+</body>
+</html>

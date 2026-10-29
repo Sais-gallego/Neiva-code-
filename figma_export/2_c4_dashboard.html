@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Figma Frame 02 - Centro de Mando C4 NeivaCore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="bg-slate-950 text-slate-100 w-[1440px] h-[900px] flex overflow-hidden">
+  
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0 h-full">
+    <div>
+      <div class="p-5 border-b border-slate-800 flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+          <i data-lucide="waves" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-wide text-white">NeivaCore</div>
+          <div class="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">Smart City Huila</div>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1 text-sm font-medium">
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold shadow-sm">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Centro de Mando C4</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="traffic-cone" class="w-4 h-4 text-amber-400"></i>
+            <span>1. Movilidad Adaptativa</span>
+          </div>
+          <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md font-mono">IA</span>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="scan-line" class="w-4 h-4 text-emerald-400"></i>
+            <span>2. VíasSeguras (Malla)</span>
+          </div>
+          <span class="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded-md font-mono">3 Baches</span>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
+            <span>3. Alerta CAI (Policía)</span>
+          </div>
+          <span class="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded-md font-mono">En vivo</span>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="droplets" class="w-4 h-4 text-cyan-400"></i>
+            <span>4. Río Magdalena</span>
+          </div>
+          <span class="text-[10px] bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded-md font-mono">3.12m</span>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="presentation" class="w-4 h-4 text-indigo-400"></i>
+            <span>Lean Canvas & Métricas</span>
+          </div>
+          <span class="text-[10px] bg-indigo-900/60 text-indigo-300 px-2 py-0.5 rounded-md">100 Pts</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-800">
+      <div class="flex items-center space-x-3 p-2 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+        <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white">OP</div>
+        <div>
+          <div class="font-bold text-slate-200">Operador C4</div>
+          <div class="text-[10px] text-emerald-400">En Turno Activo</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 flex flex-col min-w-0 bg-slate-950 h-full">
+    <!-- Topbar -->
+    <header class="h-16 border-b border-slate-800 bg-slate-900/90 px-8 flex items-center justify-between shrink-0">
+      <div class="flex items-center space-x-4">
+        <h1 class="text-lg font-bold text-white">Centro de Mando C4 · Municipio de Neiva</h1>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5"></span>
+          Sensores y Cámaras: 100% Operativos
+        </span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="text-right">
+          <div class="text-xs font-mono font-bold text-slate-200">23:00:15</div>
+          <div class="text-[10px] text-slate-400">Neiva, Huila (GMT-5)</div>
+        </div>
+        <div class="py-1.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center space-x-1.5 shadow-md">
+          <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
+          <span>Simulación Demo Pitch</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="flex-1 p-6 space-y-5 overflow-hidden flex flex-col justify-between">
+      <!-- 4 KPIs -->
+      <div class="grid grid-cols-4 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold uppercase text-slate-400">Flujo Vehicular</span>
+            <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="car" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-white">1,420 <span class="text-xs font-normal text-slate-400">veh/h</span></div>
+          <div class="text-xs text-emerald-400 font-medium mt-1 flex items-center">
+            <i data-lucide="trending-down" class="w-3.5 h-3.5 mr-1"></i> -18% Congestión (Semáforos IA)
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold uppercase text-slate-400">Malla Vial Auditada</span>
+            <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="ruler" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-white">48.5 <span class="text-xs font-normal text-slate-400">km</span></div>
+          <div class="text-xs text-amber-400 font-medium mt-1 flex items-center">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 mr-1"></i> 3 Baches críticos cubicados
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold uppercase text-slate-400">Tiempo Despacho CAI</span>
+            <span class="p-2 rounded-xl bg-rose-500/10 text-rose-400"><i data-lucide="shield" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-white">2.8 <span class="text-xs font-normal text-slate-400">min</span></div>
+          <div class="text-xs text-emerald-400 font-medium mt-1 flex items-center">
+            <i data-lucide="zap" class="w-3.5 h-3.5 mr-1"></i> 65% más rápido por cuadrante
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold uppercase text-slate-400">Cota Río Magdalena</span>
+            <span class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400"><i data-lucide="waves" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-white">3.12 <span class="text-xs font-normal text-slate-400">metros</span></div>
+          <div class="text-xs text-emerald-400 font-medium mt-1 flex items-center">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span> Nivel Estable (Umbral Verde)
+          </div>
+        </div>
+      </div>
+
+      <!-- Map & Feed -->
+      <div class="grid grid-cols-3 gap-5 flex-1 min-h-0">
+        <!-- Visual Map -->
+        <div class="col-span-2 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col relative">
+          <div class="p-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs">
+            <div class="flex items-center space-x-2 font-bold text-white">
+              <i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i>
+              <span>Geovisor Neiva en Tiempo Real (OpenStreetMap)</span>
+            </div>
+            <div class="flex space-x-1">
+              <span class="px-2.5 py-1 rounded bg-blue-600 text-white font-medium">Todos</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Movilidad</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Baches</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">CAIs</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Río M.</span>
+            </div>
+          </div>
+          
+          <!-- Mockup Map Visual Representation -->
+          <div class="flex-1 relative bg-slate-950 flex items-center justify-center overflow-hidden" 
+               style="background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);">
+            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-width="0.5"/>
+              </pattern>
+              <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+
+            <!-- Vector River Magdalena -->
+            <path d="M 120 0 Q 220 200 180 320 T 260 500" fill="none" stroke="#06b6d4" stroke-width="24" opacity="0.4" />
+            <path d="M 120 0 Q 220 200 180 320 T 260 500" fill="none" stroke="#22d3ee" stroke-width="8" opacity="0.8" />
+
+            <!-- Map Markers -->
+            <div class="absolute top-28 left-48 flex items-center space-x-2 bg-slate-900 border border-blue-500 px-3 py-1.5 rounded-full text-xs shadow-xl">
+              <span>🚦</span><span class="font-bold text-white">Semáforo Cra 5 Cll 10 (35s)</span>
+            </div>
+            <div class="absolute bottom-36 left-72 flex items-center space-x-2 bg-slate-900 border border-emerald-500 px-3 py-1.5 rounded-full text-xs shadow-xl">
+              <span>⚠️</span><span class="font-bold text-white">Bache #104 (Av. Circunvalar)</span>
+            </div>
+            <div class="absolute top-44 right-56 flex items-center space-x-2 bg-slate-900 border border-rose-500 px-3 py-1.5 rounded-full text-xs shadow-xl">
+              <span>🛡️</span><span class="font-bold text-white">CAI Centro (Cuadrante 4)</span>
+            </div>
+            <div class="absolute top-16 left-64 flex items-center space-x-2 bg-slate-900 border border-cyan-500 px-3 py-1.5 rounded-full text-xs shadow-xl">
+              <span>🌊</span><span class="font-bold text-white">Estación Río Magdalena (3.12m)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feed Ticker -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <h3 class="font-bold text-sm text-white flex items-center space-x-2">
+                <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+                <span>Feed de Analítica IA</span>
+              </h3>
+              <span class="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-full font-mono">En directo</span>
+            </div>
+
+            <div class="space-y-3 mt-4 text-xs">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                  <span class="font-bold text-amber-400">Movilidad Adaptativa</span>
+                  <span>Hace 2 min</span>
+                </div>
+                <p class="text-slate-200">Semáforo Cra 5ta extendió verde a 48s por afluencia de 32 vehículos.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-950 border border-rose-900/40">
+                <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                  <span class="font-bold text-rose-400">Seguridad Ciudadana</span>
+                  <span>Hace 6 min</span>
+                </div>
+                <p class="text-slate-200">Cámara 04 Parque Santander detectó anomalía. Patrulla Cuadrante 4 en camino.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                  <span class="font-bold text-emerald-400">VíasSeguras</span>
+                  <span>Hace 14 min</span>
+                </div>
+                <p class="text-slate-200">Bache #104 escaneado: 0.33m³ requeridos. Ficha técnica despachada.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                  <span class="font-bold text-cyan-400">Río Magdalena</span>
+                  <span>Hace 20 min</span>
+                </div>
+                <p class="text-slate-200">Estación Malecón: Caudal normal a 3.12m. Sin acumulación de sedimentos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800">
+            <div class="w-full py-2 bg-slate-800 text-slate-200 text-xs font-semibold rounded-xl text-center">
+              Panel C4 Operativo · 100 Pts SENA
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

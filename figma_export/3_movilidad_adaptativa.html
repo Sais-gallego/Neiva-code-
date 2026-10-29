@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Figma Frame 03 - Módulo 1 Movilidad Adaptativa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+</head>
+<body class="bg-slate-950 text-slate-100 w-[1440px] h-[900px] flex overflow-hidden">
+  
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0 h-full">
+    <div>
+      <div class="p-5 border-b border-slate-800 flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+          <i data-lucide="waves" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-wide text-white">NeivaCore</div>
+          <div class="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">Smart City Huila</div>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1 text-sm font-medium">
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Centro de Mando C4</span></div>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold shadow-sm">
+          <div class="flex items-center space-x-3"><i data-lucide="traffic-cone" class="w-4 h-4 text-amber-300"></i><span>1. Movilidad Adaptativa</span></div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3"><i data-lucide="scan-line" class="w-4 h-4 text-emerald-400"></i><span>2. VíasSeguras (Malla)</span></div>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3"><i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i><span>3. Alerta CAI (Policía)</span></div>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3"><i data-lucide="droplets" class="w-4 h-4 text-cyan-400"></i><span>4. Río Magdalena</span></div>
+        </div>
+        <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300">
+          <div class="flex items-center space-x-3"><i data-lucide="presentation" class="w-4 h-4 text-indigo-400"></i><span>Lean Canvas & Métricas</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-800">
+      <div class="flex items-center space-x-3 p-2 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+        <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white">OP</div>
+        <div>
+          <div class="font-bold text-slate-200">Operador C4</div>
+          <div class="text-[10px] text-emerald-400">En Turno Activo</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 flex flex-col min-w-0 bg-slate-950 h-full">
+    <header class="h-16 border-b border-slate-800 bg-slate-900/90 px-8 flex items-center justify-between shrink-0">
+      <h1 class="text-lg font-bold text-white">Módulo 1: Movilidad Adaptativa · Semáforos Inteligentes & ALPR</h1>
+      <div class="flex items-center space-x-3">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
+          ● Inferencia YOLOv11 Activa (30 FPS)
+        </span>
+      </div>
+    </header>
+
+    <div class="flex-1 p-6 space-y-5 overflow-hidden flex flex-col justify-between">
+      <div class="grid grid-cols-3 gap-6 flex-1 min-h-0">
+        
+        <!-- Camera Feed & Bounding Boxes (2 Columns) -->
+        <div class="col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3 text-xs">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                <span class="font-bold text-white">CAM-02: Carrera 5ta con Calle 10 (Centro Neiva)</span>
+              </div>
+              <span class="font-mono text-slate-400">Lat: 2.9285° N · Lng: -75.2835° W</span>
+            </div>
+
+            <!-- Simulated Video -->
+            <div class="relative w-full h-[360px] rounded-xl bg-slate-950 overflow-hidden flex items-center justify-center border border-slate-800">
+              <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Tráfico Neiva" class="w-full h-full object-cover opacity-75" />
+              
+              <!-- Bounding Boxes -->
+              <div class="absolute top-16 left-28 border-2 border-emerald-400 bg-emerald-500/20 px-2 py-1 rounded text-[11px] font-mono text-emerald-200 shadow-xl">
+                Automóvil · 96.4% · Vel: 34 km/h
+              </div>
+              <div class="absolute bottom-24 left-56 border-2 border-blue-400 bg-blue-500/20 px-2 py-1 rounded text-[11px] font-mono text-blue-200 shadow-xl">
+                Motocicleta · 91.2% · Vel: 28 km/h
+              </div>
+              <div class="absolute top-28 right-40 border-2 border-amber-400 bg-amber-500/20 px-2 py-1 rounded text-[11px] font-mono text-amber-200 shadow-xl">
+                Transporte Público · 98.1% · Vel: 22 km/h
+              </div>
+
+              <!-- Semáforo Dinámico Widget -->
+              <div class="absolute top-4 right-4 bg-slate-900/95 border border-slate-700 p-3.5 rounded-2xl flex items-center space-x-4 shadow-2xl backdrop-blur-md">
+                <div class="flex flex-col items-center space-y-1.5 p-2 bg-slate-950 rounded-xl border border-slate-800">
+                  <div class="w-4 h-4 rounded-full bg-rose-950 border border-rose-800"></div>
+                  <div class="w-4 h-4 rounded-full bg-amber-950 border border-amber-800"></div>
+                  <div class="w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_12px_#10b981]"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase font-bold text-slate-400">Ciclo Adaptativo</div>
+                  <div class="text-3xl font-mono font-extrabold text-emerald-400">35s</div>
+                  <div class="text-[10px] text-emerald-300 font-medium">Tiempo Optimizado IA</div>
+                </div>
+              </div>
+
+              <!-- Banner Infracción Activa -->
+              <div class="absolute inset-x-4 bottom-4 bg-rose-950/95 border-2 border-rose-500 p-4 rounded-xl flex items-center justify-between text-white shadow-2xl backdrop-blur-md">
+                <div class="flex items-center space-x-3">
+                  <i data-lucide="camera" class="w-8 h-8 text-rose-400"></i>
+                  <div>
+                    <div class="font-extrabold text-sm">FOTOMULTA GENERADA POR LUZ ROJA</div>
+                    <div class="text-xs text-rose-200 font-mono">Placa: <strong class="text-white bg-black/50 px-2 py-0.5 rounded">NVX-482</strong> (Neiva) · Cruce a 48 km/h</div>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-lg bg-rose-600 text-xs font-bold shadow-md">Radicado en RUNT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Metrics -->
+          <div class="grid grid-cols-3 gap-3 text-center text-xs mt-3">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-slate-400">Conteo Última Hora</div>
+              <div class="text-xl font-bold text-white font-mono">842 veh</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-slate-400">Tiempo de Espera Medio</div>
+              <div class="text-xl font-bold text-emerald-400 font-mono">42 seg</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-slate-400">Infracciones Detectadas</div>
+              <div class="text-xl font-bold text-amber-400 font-mono">4 fotomultas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Algorithm Control Panel (1 Column) -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-sm text-white mb-4 pb-2 border-b border-slate-800 flex items-center justify-between">
+              <span>Regulación Dinámica del Semáforo</span>
+              <span class="text-[10px] bg-blue-950 text-blue-300 px-2 py-0.5 rounded font-mono">Auto IA</span>
+            </h3>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1">
+                  <span>Saturación del Carril Cra 5ta</span>
+                  <span class="font-bold text-amber-400">45% (Moderada)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-amber-500 rounded-full" style="width: 45%;"></div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="font-bold text-slate-200">Lógica Adaptativa NeivaCore:</div>
+                <ul class="text-slate-400 space-y-1.5 list-disc list-inside">
+                  <li>Sensor de aforo detecta cola vehicular &gt; 25m.</li>
+                  <li>Extensión dinámica: +15 seg verde en tiempo real.</li>
+                  <li>Priorización para rutas de ambulancias hacia Hospital Universitario.</li>
+                </ul>
+              </div>
+
+              <!-- Infraction Evidence Card Preview -->
+              <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40 space-y-2">
+                <div class="flex items-center justify-between text-rose-300 font-bold">
+                  <span>Última Infracción Registrada</span>
+                  <span class="text-[10px] bg-rose-900/60 px-2 py-0.5 rounded">ALPR OK</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-16 h-12 rounded bg-black flex items-center justify-center font-mono font-bold text-white text-xs border border-rose-500">
+                    NVX-482
+                  </div>
+                  <div>
+                    <div class="font-bold text-white">Infracción D04 (Luz Roja)</div>
+                    <div class="text-[10px] text-slate-400">Multa: 30 SMLDV ($1,430,000 COP)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-800/40 text-emerald-300 text-xs">
+            <span class="font-bold">Impacto Neiva:</span> -28% tiempo en intersecciones críticas.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
